@@ -1,28 +1,33 @@
-# Android / Gradle
-*.iml
-.gradle/
-local.properties
-.idea/
-.DS_Store
+# ---- .NET (backend) ----
+bin/
+obj/
+*.user
+appsettings.Development.json
+*.db
+
+# ---- Node / React / React Native (web, mobile) ----
+node_modules/
+dist/
 build/
-captures/
-.externalNativeBuild/
-.cxx/
-*.apk
-*.aab
+.expo/
+.expo-shared/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# ---- Native (RN prebuild) ----
+mobile/android/
+mobile/ios/
 *.keystore
 *.jks
 
-# Flutter (ileride kullanılırsa)
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-
-# Node / RN (ileride kullanılırsa)
-node_modules/
-
-# Ortam / gizli
-*.env
+# ---- Ortam / gizli ----
+.env
+.env.local
 secrets.properties
+
+# ---- Editör / OS ----
+.idea/
+.vscode/
+.DS_Store
+*.iml

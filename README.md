@@ -3,8 +3,15 @@
 > Android için ebeveyn kontrolü / ekran süresi ve uygulama engelleme uygulaması.
 > iOS'taki **Pausii** ([App Store](https://apps.apple.com/us/app/pausii-parental-controls/id6817598821)) benzeri bir uygulamanın Android karşılığı.
 
-**Durum:** 🌱 Fikir / araştırma aşaması. Kod henüz yok — önce gereksinim analizi.
+**Durum:** 🏗️ Stack kilitlendi, iskelet kuruluyor. Çift cihaz + bulut; Android + iOS + Web.
 **Repo adı** `mola` ("ara/mola" anlamında) geçici; istenirse tek komutla değiştirilebilir.
+
+## Stack
+- **Backend:** ASP.NET Core Web API + SQL Server + EF Core → `backend/`
+- **Web paneli (ebeveyn):** React (Vite + TS) → `web/`
+- **Mobil (ebeveyn + çocuk):** React Native (Expo + TS) → `mobile/`
+- **Model:** çift cihaz + bulut. Engelleme yalnızca çocuk mobil uygulamasında ve native.
+  Web engelleme yapamaz (sadece yönetim). Mimari: `docs/MIMARI.md`
 
 ---
 
@@ -51,30 +58,32 @@ Detaylı mimari ve alternatifler (AccessibilityService, DevicePolicyManager) iç
 
 ---
 
-## Teknoloji seçimi (karar bekliyor)
-
-- **Native Kotlin + Jetpack Compose (Material 3)** — en sağlam, native API'lere en yakın. _Önerilen._
-- **Flutter** — tek kod tabanı, ama engelleme için `MethodChannel` ile native tarafa köprü gerekir.
-- **React Native / Expo** — `expo-app-blocker` gibi hazır modüller var.
-
-> Not: Uygulama native sistem API'lerine çok bağımlı olduğundan, cross-platform seçilse bile
-> engelleme mantığı yine native (Kotlin) yazılacaktır.
+## Monorepo düzeni
+```
+mola/
+├─ backend/   ASP.NET Core Web API (Mola.Api)
+├─ web/       React (ebeveyn paneli)
+├─ mobile/    React Native (ebeveyn + çocuk)
+└─ docs/      araştırma, gereksinim, mimari
+```
 
 ---
 
 ## Yol haritası
 
-- [ ] Gereksinim analizini kesinleştir (`docs/GEREKSINIMLER.md`)
-- [ ] Teknoloji yığınına karar ver (Kotlin vs Flutter)
-- [ ] Google Play politika uyumunu netleştir (AccessibilityService kullanılacak mı?)
-- [ ] MVP kapsamını dondur
-- [ ] Proje iskeletini oluştur (Android Studio)
-- [ ] İzin akışı (onboarding) tasarımı
-- [ ] Engelleme motoru PoC
+- [x] Teknoloji yığınına karar ver (RN + React web + ASP.NET Core)
+- [x] Proje iskeletini oluştur
+- [ ] Gereksinim analizini kesinleştir (`docs/GEREKSINIMLER.md`) — veri modeli, pairing, push
+- [ ] Backend veri modeli + ilk migration
+- [ ] Kimlik/oturum + cihaz eşleştirme (pairing)
+- [ ] Engelleme native modülü PoC (önce Android)
+- [ ] Google Play politika + iOS Family Controls entitlement süreci
 
 ---
 
 ## Dosyalar
 
+- [`docs/MIMARI.md`](docs/MIMARI.md) — mimari, parçalar, veri modeli ve API taslağı
 - [`docs/ARASTIRMA.md`](docs/ARASTIRMA.md) — teknik araştırma, API'ler, Play Store politikası, riskler
+- [`docs/RAKIP-ANALIZI.md`](docs/RAKIP-ANALIZI.md) — rakip tablosu + özellik backlog'u (P0/P1/P2)
 - [`docs/GEREKSINIMLER.md`](docs/GEREKSINIMLER.md) — gereksinim analizi şablonu (doldurulacak)
