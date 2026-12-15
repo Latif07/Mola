@@ -84,6 +84,7 @@ mola/
 ## Dosyalar
 
 - [`docs/MIMARI.md`](docs/MIMARI.md) — mimari, parçalar, veri modeli ve API taslağı
+- [`docs/TASARIM.md`](docs/TASARIM.md) — veri modeli, eşleştirme (pairing) ve kimlik tasarım önerisi
 - [`docs/ARASTIRMA.md`](docs/ARASTIRMA.md) — teknik araştırma, API'ler, Play Store politikası, riskler
 - [`docs/RAKIP-ANALIZI.md`](docs/RAKIP-ANALIZI.md) — rakip tablosu + özellik backlog'u (P0/P1/P2)
 - [`docs/GEREKSINIMLER.md`](docs/GEREKSINIMLER.md) — gereksinim analizi şablonu (doldurulacak)
