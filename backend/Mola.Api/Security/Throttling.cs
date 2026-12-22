@@ -16,17 +16,20 @@ public static class Throttling
 {
     public const string Redeem = "redeem";
     public const string Login = "login";
+    public const string Register = "register";
 
     public static IServiceCollection AddThrottling(this IServiceCollection services, IConfiguration config)
     {
         var redeemPerIp = config.GetValue("RateLimiting:RedeemPerIp", 5);
         var redeemGlobal = config.GetValue("RateLimiting:RedeemGlobal", 60);
         var loginPerIp = config.GetValue("RateLimiting:LoginPerIp", 10);
+        var registerPerIp = config.GetValue("RateLimiting:RegisterPerIp", 5);
 
         var perIp = PartitionedRateLimiter.Create<HttpContext, string>(ctx => PolicyOf(ctx) switch
         {
             Redeem => Window($"{Redeem}:{ClientKey(ctx)}", redeemPerIp),
             Login => Window($"{Login}:{ClientKey(ctx)}", loginPerIp),
+            Register => Window($"{Register}:{ClientKey(ctx)}", registerPerIp),
             _ => RateLimitPartition.GetNoLimiter(string.Empty)
         });
 

@@ -12,8 +12,10 @@ Swagger: `http://localhost:5000/swagger` (`dotnet run`, Development profiliyle a
 
 ## Güvenlik ayarları
 - Development dışında API, `Jwt:Key` yer tutucu veya 32 bayttan kısaysa **açılmaz** (ortam değişkeni: `Jwt__Key`).
-- CORS: `Cors:AllowedOrigins` (ör. `Cors__AllowedOrigins__0=https://panel.example.com`). Development'ta liste boşsa her origin serbest; diğer ortamlarda hiçbiri.
-- Hız sınırı (dakikalık): `RateLimiting:RedeemPerIp`, `RedeemGlobal`, `LoginPerIp`. Aşılırsa 429. Sayaçlar bellekte, API örneği başına.
+- CORS: `Cors:AllowedOrigins` (ör. `Cors__AllowedOrigins__0=https://panel.example.com`). Development'ta liste boşsa her origin serbest; diğer ortamlarda hiçbiri. Development dışında listede `*` varsa API **açılmaz**.
+- Hız sınırı (dakikalık): `RateLimiting:RedeemPerIp`, `RedeemGlobal`, `LoginPerIp`, `RegisterPerIp`. Aşılırsa 429. Sayaçlar bellekte, API örneği başına.
+- Alan sınırları: e-posta 256, parola 128, görünen ad 100 karakter.
+- Yeni eşleştirme kodu, aynı çocuğun kullanılmamış eski kodlarını iptal eder.
 - 5 hatalı parola → hesap 15 dakika kilitlenir.
 - Ters vekil arkasında istemci IP'sinin doğru gelmesi için forwarded headers ayarlanmalı; yoksa herkes aynı kotayı paylaşır.
 

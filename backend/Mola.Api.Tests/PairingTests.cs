@@ -56,12 +56,42 @@ public class PairingTests
         var client = api.CreateApiClient();
         var child = await client.CreateChildAsync();
         var first = await client.CreateCodeAsync(child);
+        var sibling = await client.AddChildAsync("Can");
 
         Assert.Throws<DbUpdateException>(() => api.WithDb(db =>
         {
-            db.PairingCodes.Add(new PairingCode { ChildId = child, Code = first.Code, ExpiresAt = first.ExpiresAt });
+            db.PairingCodes.Add(new PairingCode { ChildId = sibling, Code = first.Code, ExpiresAt = first.ExpiresAt });
             return db.SaveChanges();
         }));
+    }
+
+    [Fact]
+    public async Task New_code_cancels_only_that_childs_earlier_code()
+    {
+        using var api = new ApiFactory { Codes = new SequenceCodes("111111", "222222", "333333") };
+        var client = api.CreateApiClient();
+        var child = await client.CreateChildAsync();
+        var sibling = await client.AddChildAsync("Can");
+        await client.CreateCodeAsync(sibling);
+        await client.CreateCodeAsync(child);
+        await client.CreateCodeAsync(child);
+
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.RedeemAsync("222222")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.RedeemAsync("333333")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.RedeemAsync("111111")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Parallel_code_requests_leave_one_unused_code_per_child()
+    {
+        using var api = new ApiFactory();
+        var client = api.CreateApiClient();
+        var child = await client.CreateChildAsync();
+
+        await Task.WhenAll(Enumerable.Range(0, 8)
+            .Select(_ => Task.Run(() => client.PostAsync($"/api/children/{child}/pairing-code", null))));
+
+        Assert.Equal(1, api.WithDb(db => db.PairingCodes.Count(p => p.UsedAt == null)));
     }
 
     [Fact]

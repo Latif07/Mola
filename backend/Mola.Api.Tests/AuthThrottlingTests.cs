@@ -1,4 +1,8 @@
 using System.Net;
+using System.Net.Http.Json;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
+using Mola.Api.Models;
 
 namespace Mola.Api.Tests;
 
@@ -50,6 +54,53 @@ public class AuthThrottlingTests
             Assert.Equal(HttpStatusCode.Unauthorized, (await client.LoginAsync("wrong-pass", "nobody@example.test")).StatusCode);
 
         Assert.Equal(HttpStatusCode.TooManyRequests, (await client.LoginAsync("wrong-pass", "nobody@example.test")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Register_is_limited_per_ip()
+    {
+        using var api = new ApiFactory { Settings = { ["RateLimiting:RegisterPerIp"] = "2" } };
+        var client = api.CreateApiClient();
+
+        await client.RegisterAsync("a@example.test");
+        await client.RegisterAsync("b@example.test");
+        var res = await client.PostAsJsonAsync("/api/auth/register",
+            new { email = "c@example.test", password = ApiCalls.Password });
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, res.StatusCode);
+    }
+
+    private sealed class CountingHasher : PasswordHasher<AppUser>
+    {
+        public int Verifications;
+
+        public override PasswordVerificationResult VerifyHashedPassword(AppUser user, string hash, string password)
+        {
+            Interlocked.Increment(ref Verifications);
+            return base.VerifyHashedPassword(user, hash, password);
+        }
+    }
+
+    // Response time must not tell unknown and locked accounts apart, so each attempt hashes exactly once.
+    [Fact]
+    public async Task Every_failed_login_costs_one_password_verification()
+    {
+        var hasher = new CountingHasher();
+        using var api = new ApiFactory { ExtraServices = s => s.AddSingleton<IPasswordHasher<AppUser>>(hasher) };
+        var client = api.CreateApiClient();
+        await client.RegisterAsync();
+
+        async Task<int> CostOf(string password, string email)
+        {
+            var before = hasher.Verifications;
+            Assert.Equal(HttpStatusCode.Unauthorized, (await client.LoginAsync(password, email)).StatusCode);
+            return hasher.Verifications - before;
+        }
+
+        Assert.Equal(1, await CostOf("wrong-pass", "nobody@example.test"));
+        for (var i = 0; i < 5; i++) Assert.Equal(1, await CostOf("wrong-pass", "parent@example.test"));
+        Assert.NotNull(api.WithDb(db => db.Users.Single().LockoutEnd));
+        Assert.Equal(1, await CostOf(ApiCalls.Password, "parent@example.test"));
     }
 
     [Fact]

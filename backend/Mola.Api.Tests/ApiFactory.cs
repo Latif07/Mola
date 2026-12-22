@@ -32,11 +32,13 @@ public class ApiFactory : WebApplicationFactory<Program>
         // High limits by default so only the throttling tests hit them.
         ["RateLimiting:RedeemPerIp"] = "1000",
         ["RateLimiting:RedeemGlobal"] = "1000",
-        ["RateLimiting:LoginPerIp"] = "1000"
+        ["RateLimiting:LoginPerIp"] = "1000",
+        ["RateLimiting:RegisterPerIp"] = "1000"
     };
 
     public string EnvironmentName { get; init; } = "Development";
     public PairingCodeGenerator? Codes { get; init; }
+    public Action<IServiceCollection>? ExtraServices { get; init; }
 
     public DbContextOptions<MolaDbContext> DbOptions =>
         new DbContextOptionsBuilder<MolaDbContext>().UseSqlite($"Data Source={_dbPath}").Options;
@@ -52,6 +54,7 @@ public class ApiFactory : WebApplicationFactory<Program>
             services.AddScoped<MolaDbContext>(_ => new SqliteMolaDbContext(DbOptions));
             services.AddSingleton<IStartupFilter, ClientIpFilter>();
             if (Codes is not null) services.AddSingleton(Codes);
+            ExtraServices?.Invoke(services);
         });
     }
 
@@ -110,6 +113,13 @@ public static class ApiCalls
         client.DefaultRequestHeaders.Authorization =
             new AuthenticationHeaderValue("Bearer", await client.RegisterAsync());
         var res = await client.PostAsJsonAsync("/api/children", new { name = "Ada" });
+        res.EnsureSuccessStatusCode();
+        return (await res.Content.ReadFromJsonAsync<Child>())!.Id;
+    }
+
+    public static async Task<Guid> AddChildAsync(this HttpClient client, string name)
+    {
+        var res = await client.PostAsJsonAsync("/api/children", new { name });
         res.EnsureSuccessStatusCode();
         return (await res.Content.ReadFromJsonAsync<Child>())!.Id;
     }

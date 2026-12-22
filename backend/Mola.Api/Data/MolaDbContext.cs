@@ -70,6 +70,8 @@ public class MolaDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid
             e.Property(p => p.Code).HasMaxLength(12).IsRequired();
             // A code is unique among unused rows; expired ones are removed before reuse.
             e.HasIndex(p => p.Code).IsUnique().HasFilter("[UsedAt] IS NULL");
+            // At most one unused code per child, also under concurrent requests.
+            e.HasIndex(p => p.ChildId).IsUnique().HasFilter("[UsedAt] IS NULL");
             // Guards against redeeming the same code twice concurrently.
             e.Property(p => p.UsedAt).IsConcurrencyToken();
         });

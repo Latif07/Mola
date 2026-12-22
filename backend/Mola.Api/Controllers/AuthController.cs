@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Mola.Api.Auth;
@@ -22,12 +23,18 @@ public class AuthController : ControllerBase
         _gate = gate;
     }
 
-    public record RegisterRequest(string Email, string Password, string? DisplayName);
-    public record LoginRequest(string Email, string Password);
+    public record RegisterRequest(
+        [Required, StringLength(256)] string Email,
+        [Required, StringLength(128)] string Password,
+        [StringLength(100)] string? DisplayName);
+    public record LoginRequest(
+        [Required, StringLength(256)] string Email,
+        [Required, StringLength(128)] string Password);
     public record AuthResponse(string Token, DateTimeOffset ExpiresAt);
 
     // Ebeveyn hesabı oluştur.
     [HttpPost("register")]
+    [Throttle(Throttling.Register)]
     public async Task<IActionResult> Register(RegisterRequest req)
     {
         var user = new AppUser
@@ -56,7 +63,11 @@ public class AuthController : ControllerBase
         var user = await _users.FindByEmailAsync(req.Email);
         // Locked accounts get the same answer as a wrong password, to avoid revealing which e-mails exist.
         if (user is null || await _users.IsLockedOutAsync(user))
+        {
+            // Do the same hashing work as a real check, so response time does not reveal the account state.
+            VerifyAgainstDummyHash(req.Password);
             return Unauthorized();
+        }
 
         if (!await _users.CheckPasswordAsync(user, req.Password))
         {
@@ -68,5 +79,15 @@ public class AuthController : ControllerBase
 
         var (token, expiresAt) = _tokens.CreateAccessToken(user);
         return Ok(new AuthResponse(token, expiresAt));
+    }
+
+    // Hash of a random value, built once with the same hasher settings as real accounts.
+    private static string? _dummyHash;
+
+    private void VerifyAgainstDummyHash(string password)
+    {
+        var dummy = new AppUser();
+        _dummyHash ??= _users.PasswordHasher.HashPassword(dummy, Guid.NewGuid().ToString());
+        _users.PasswordHasher.VerifyHashedPassword(dummy, _dummyHash, password);
     }
 }

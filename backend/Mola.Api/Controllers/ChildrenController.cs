@@ -63,15 +63,17 @@ public class ChildrenController : ControllerBase
         var child = await _db.Children.FirstOrDefaultAsync(c => c.Id == id && c.ParentId == ParentId);
         if (child is null) return NotFound();
 
-        // Retries cover both a clash with an active code and a concurrent insert of the same code.
+        // Retries cover a clash with an active code and concurrent inserts or redeems.
         for (var attempt = 1; attempt <= MaxCodeAttempts; attempt++)
         {
             var now = DateTimeOffset.UtcNow;
             var code = _codes.Next();
-            var unused = await _db.PairingCodes.Where(p => p.Code == code && p.UsedAt == null).ToListAsync();
-            if (unused.Any(p => p.ExpiresAt > now)) continue;
+            var unused = await _db.PairingCodes
+                .Where(p => p.UsedAt == null && (p.Code == code || p.ChildId == child.Id))
+                .ToListAsync();
+            if (unused.Any(p => p.Code == code && p.ExpiresAt > now)) continue;
 
-            // Expired, never-used rows would otherwise keep the code reserved.
+            // A new code cancels this child's earlier ones; expired rows would keep the code reserved.
             _db.PairingCodes.RemoveRange(unused);
             var pairing = new PairingCode { ChildId = child.Id, Code = code, ExpiresAt = now.AddMinutes(10) };
             _db.PairingCodes.Add(pairing);

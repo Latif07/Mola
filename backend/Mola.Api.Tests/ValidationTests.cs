@@ -37,6 +37,30 @@ public class ValidationTests
         Assert.Equal(expected, res.StatusCode);
     }
 
+    [Theory]
+    [InlineData("register", 256, 128, 100, HttpStatusCode.OK)]
+    [InlineData("register", 257, 128, 100, HttpStatusCode.BadRequest)]
+    [InlineData("register", 300, 10, 0, HttpStatusCode.BadRequest)]
+    [InlineData("register", 30, 129, 0, HttpStatusCode.BadRequest)]
+    [InlineData("register", 30, 10, 101, HttpStatusCode.BadRequest)]
+    [InlineData("login", 257, 10, 0, HttpStatusCode.BadRequest)]
+    [InlineData("login", 30, 129, 0, HttpStatusCode.BadRequest)]
+    public async Task Auth_fields_are_length_checked(string endpoint, int email, int password, int name, HttpStatusCode expected)
+    {
+        using var api = new ApiFactory();
+        var client = api.CreateApiClient();
+        const string domain = "@example.test";
+
+        var res = await client.PostAsJsonAsync($"/api/auth/{endpoint}", new
+        {
+            email = new string('e', email - domain.Length) + domain,
+            password = "Aa1!" + new string('p', password - 4), // meets the Identity policy
+            displayName = new string('n', name)
+        });
+
+        Assert.Equal(expected, res.StatusCode);
+    }
+
     [Fact]
     public async Task Unknown_platform_is_rejected()
     {
