@@ -68,7 +68,10 @@ public class MolaDbContext : IdentityDbContext<AppUser, IdentityRole<Guid>, Guid
             e.HasOne(p => p.Child).WithMany()
                 .HasForeignKey(p => p.ChildId).OnDelete(DeleteBehavior.Cascade);
             e.Property(p => p.Code).HasMaxLength(12).IsRequired();
-            e.HasIndex(p => p.Code);
+            // A code is unique among unused rows; expired ones are removed before reuse.
+            e.HasIndex(p => p.Code).IsUnique().HasFilter("[UsedAt] IS NULL");
+            // Guards against redeeming the same code twice concurrently.
+            e.Property(p => p.UsedAt).IsConcurrencyToken();
         });
     }
 }

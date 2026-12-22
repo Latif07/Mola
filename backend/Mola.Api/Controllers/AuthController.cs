@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Mola.Api.Auth;
 using Mola.Api.Models;
+using Mola.Api.Security;
 
 namespace Mola.Api.Controllers;
 
@@ -12,10 +13,13 @@ public class AuthController : ControllerBase
     private readonly UserManager<AppUser> _users;
     private readonly TokenService _tokens;
 
-    public AuthController(UserManager<AppUser> users, TokenService tokens)
+    private readonly LoginGate _gate;
+
+    public AuthController(UserManager<AppUser> users, TokenService tokens, LoginGate gate)
     {
         _users = users;
         _tokens = tokens;
+        _gate = gate;
     }
 
     public record RegisterRequest(string Email, string Password, string? DisplayName);
@@ -43,11 +47,24 @@ public class AuthController : ControllerBase
 
     // Giriş.
     [HttpPost("login")]
+    [Throttle(Throttling.Login)]
     public async Task<IActionResult> Login(LoginRequest req)
     {
+        // One attempt at a time per account, so parallel guesses cannot outrun the lockout counter.
+        using var turn = await _gate.EnterAsync(_users.NormalizeEmail(req.Email), HttpContext.RequestAborted);
+
         var user = await _users.FindByEmailAsync(req.Email);
-        if (user is null || !await _users.CheckPasswordAsync(user, req.Password))
+        // Locked accounts get the same answer as a wrong password, to avoid revealing which e-mails exist.
+        if (user is null || await _users.IsLockedOutAsync(user))
             return Unauthorized();
+
+        if (!await _users.CheckPasswordAsync(user, req.Password))
+        {
+            await _users.AccessFailedAsync(user);
+            return Unauthorized();
+        }
+
+        await _users.ResetAccessFailedCountAsync(user);
 
         var (token, expiresAt) = _tokens.CreateAccessToken(user);
         return Ok(new AuthResponse(token, expiresAt));

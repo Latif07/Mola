@@ -8,7 +8,21 @@ cd backend/Mola.Api
 dotnet restore
 dotnet run
 ```
-Swagger: `https://localhost:xxxx/swagger` · Sağlık: `GET /api/health`
+Swagger: `http://localhost:5000/swagger` (`dotnet run`, Development profiliyle açılır) · Sağlık: `GET /api/health`
+
+## Güvenlik ayarları
+- Development dışında API, `Jwt:Key` yer tutucu veya 32 bayttan kısaysa **açılmaz** (ortam değişkeni: `Jwt__Key`).
+- CORS: `Cors:AllowedOrigins` (ör. `Cors__AllowedOrigins__0=https://panel.example.com`). Development'ta liste boşsa her origin serbest; diğer ortamlarda hiçbiri.
+- Hız sınırı (dakikalık): `RateLimiting:RedeemPerIp`, `RedeemGlobal`, `LoginPerIp`. Aşılırsa 429. Sayaçlar bellekte, API örneği başına.
+- 5 hatalı parola → hesap 15 dakika kilitlenir.
+- Ters vekil arkasında istemci IP'sinin doğru gelmesi için forwarded headers ayarlanmalı; yoksa herkes aynı kotayı paylaşır.
+
+## Testler
+```bash
+cd backend
+dotnet test
+```
+Testler SQL Server yerine geçici bir SQLite dosyası kullanır.
 
 ## Uç noktalar
 - `GET  /api/health` — sağlık kontrolü

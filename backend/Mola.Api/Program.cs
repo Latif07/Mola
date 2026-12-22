@@ -8,8 +8,12 @@ using Microsoft.OpenApi.Models;
 using Mola.Api.Auth;
 using Mola.Api.Data;
 using Mola.Api.Models;
+using Mola.Api.Security;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Fail fast: outside Development the JWT key must be a real secret.
+StartupGuards.EnsureJwtKey(builder.Configuration, builder.Environment);
 
 // --- Servisler ---
 builder.Services.AddControllers()
@@ -48,11 +52,17 @@ builder.Services.AddIdentityCore<AppUser>(o =>
 {
     o.User.RequireUniqueEmail = true;
     o.Password.RequiredLength = 8;
+    o.Lockout.AllowedForNewUsers = true;
+    o.Lockout.MaxFailedAccessAttempts = 5;
+    o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
 })
 .AddRoles<IdentityRole<Guid>>()
 .AddEntityFrameworkStores<MolaDbContext>();
 
 builder.Services.AddScoped<TokenService>();
+builder.Services.AddSingleton<PairingCodeGenerator>();
+builder.Services.AddSingleton<LoginGate>();
+builder.Services.AddThrottling(builder.Configuration);
 
 // JWT doğrulama.
 var jwt = builder.Configuration.GetSection("Jwt");
@@ -74,10 +84,16 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 
 // Web paneli (React) ve mobil uygulamaların API'ye erişebilmesi için CORS.
-// NOT: Üretimde origin'leri daralt.
+// Origin'ler "Cors:AllowedOrigins" ayarından gelir (bkz. backend/README.md).
 const string CorsPolicy = "MolaClients";
+var corsOrigins = StartupGuards.ReadCorsOrigins(builder.Configuration, builder.Environment);
 builder.Services.AddCors(o => o.AddPolicy(CorsPolicy, p =>
-    p.AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin()));
+{
+    p.AllowAnyHeader().AllowAnyMethod();
+    // Development with no configured origins stays open for local work.
+    if (corsOrigins.Length == 0 && builder.Environment.IsDevelopment()) p.AllowAnyOrigin();
+    else p.WithOrigins(corsOrigins);
+}));
 
 var app = builder.Build();
 
@@ -90,8 +106,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors(CorsPolicy);
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Exposed for the integration tests.
+public partial class Program;
