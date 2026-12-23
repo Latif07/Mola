@@ -1,5 +1,12 @@
 # Mola 🟢
 
+## Bu proje ne?
+
+**Ebeveynin çocuğun telefonunda ekran süresini sınırlayacağı uygulama.**
+
+- **Kimin için:** Anne babalar
+- **Durum:** Başlangıç aşamasında: yalnız sunucu tarafı başladı; telefon uygulaması ve web paneli henüz yazılmadı.
+
 > Android için ebeveyn kontrolü / ekran süresi ve uygulama engelleme uygulaması.
 > iOS'taki **Pausii** ([App Store](https://apps.apple.com/us/app/pausii-parental-controls/id6817598821)) benzeri bir uygulamanın Android karşılığı.
 
