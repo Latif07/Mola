@@ -57,7 +57,8 @@ builder.Services.AddIdentityCore<AppUser>(o =>
     o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
 })
 .AddRoles<IdentityRole<Guid>>()
-.AddEntityFrameworkStores<MolaDbContext>();
+.AddEntityFrameworkStores<MolaDbContext>()
+.AddErrorDescriber<TurkishIdentityErrors>();
 
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddSingleton<PairingCodeGenerator>();

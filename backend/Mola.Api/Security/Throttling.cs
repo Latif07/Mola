@@ -41,6 +41,14 @@ public static class Throttling
         return services.AddRateLimiter(o =>
         {
             o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            // Tell the parent what happened and how long to wait instead of an empty 429.
+            o.OnRejected = async (context, ct) =>
+            {
+                var response = context.HttpContext.Response;
+                if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var wait))
+                    response.Headers.RetryAfter = ((int)Math.Ceiling(wait.TotalSeconds)).ToString();
+                await response.WriteAsJsonAsync(new { error = "Çok fazla deneme yaptınız. Lütfen bir dakika sonra tekrar deneyin." }, ct);
+            };
             // Order matters: a client over its own limit does not consume the shared quota.
             o.GlobalLimiter = PartitionedRateLimiter.CreateChained(perIp, global);
         });
