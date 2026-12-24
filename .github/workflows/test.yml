@@ -13,3 +13,11 @@ jobs:
         with:
           dotnet-version: 9.0.x
       - run: dotnet test backend/Mola.sln
+      # Fails when the model changed without a new migration. No database is contacted.
+      - run: dotnet tool restore
+        working-directory: backend
+      - name: Check that migrations match the model
+        working-directory: backend
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+        run: dotnet ef migrations has-pending-model-changes --project Mola.Api
