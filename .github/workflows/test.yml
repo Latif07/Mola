@@ -1,0 +1,15 @@
+# Runs the automated tests. Nothing is deployed and no secrets are used; the database is a local SQLite file.
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - run: dotnet test backend/Mola.sln

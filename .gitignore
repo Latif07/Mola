@@ -31,3 +31,4 @@ secrets.properties
 .vscode/
 .DS_Store
 *.iml
+coverage/
