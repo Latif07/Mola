@@ -17,9 +17,9 @@ public class DevicesController : ControllerBase
     public DevicesController(MolaDbContext db) => _db = db;
 
     public record RedeemRequest(
-        [Required, StringLength(12)] string Code,
-        [EnumDataType(typeof(DevicePlatform))] DevicePlatform Platform,
-        [Required, StringLength(200)] string DeviceName);
+        [Required(ErrorMessage = "Kod gerekli."), StringLength(12, ErrorMessage = "Kod en fazla {1} karakter olabilir.")] string Code,
+        [EnumDataType(typeof(DevicePlatform), ErrorMessage = "Geçersiz cihaz türü.")] DevicePlatform Platform,
+        [Required(ErrorMessage = "Cihaz adı gerekli."), StringLength(200, ErrorMessage = "Cihaz adı en fazla {1} karakter olabilir.")] string DeviceName);
     public record RedeemResponse(Guid DeviceId, Guid ChildId, string DeviceToken);
 
     // Çocuk cihazı eşleştirme kodunu kullanır. Auth YOK — cihaz henüz tanınmıyor;

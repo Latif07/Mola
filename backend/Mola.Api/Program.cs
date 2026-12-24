@@ -8,6 +8,7 @@ using Microsoft.OpenApi.Models;
 using Mola.Api.Auth;
 using Mola.Api.Data;
 using Mola.Api.Models;
+using Mola.Api.Validation;
 using Mola.Api.Security;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +18,7 @@ StartupGuards.EnsureJwtKey(builder.Configuration, builder.Environment);
 
 // --- Servisler ---
 builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(TurkishValidationResponse.Apply)
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>

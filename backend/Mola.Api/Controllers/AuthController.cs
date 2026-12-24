@@ -23,13 +23,18 @@ public class AuthController : ControllerBase
         _gate = gate;
     }
 
+    private const string EmailRequired = "E-posta adresi gerekli.";
+    private const string EmailTooLong = "E-posta adresi en fazla {1} karakter olabilir.";
+    private const string PasswordRequired = "Parola gerekli.";
+    private const string PasswordTooLong = "Parola en fazla {1} karakter olabilir.";
+
     public record RegisterRequest(
-        [Required, StringLength(256)] string Email,
-        [Required, StringLength(128)] string Password,
-        [StringLength(100)] string? DisplayName);
+        [Required(ErrorMessage = EmailRequired), StringLength(256, ErrorMessage = EmailTooLong)] string Email,
+        [Required(ErrorMessage = PasswordRequired), StringLength(128, ErrorMessage = PasswordTooLong)] string Password,
+        [StringLength(100, ErrorMessage = "Görünen ad en fazla {1} karakter olabilir.")] string? DisplayName);
     public record LoginRequest(
-        [Required, StringLength(256)] string Email,
-        [Required, StringLength(128)] string Password);
+        [Required(ErrorMessage = EmailRequired), StringLength(256, ErrorMessage = EmailTooLong)] string Email,
+        [Required(ErrorMessage = PasswordRequired), StringLength(128, ErrorMessage = PasswordTooLong)] string Password);
     public record AuthResponse(string Token, DateTimeOffset ExpiresAt);
 
     // Ebeveyn hesabı oluştur.

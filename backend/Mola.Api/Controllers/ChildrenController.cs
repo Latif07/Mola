@@ -29,8 +29,8 @@ public class ChildrenController : ControllerBase
     private Guid ParentId => Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
     public record CreateChildRequest(
-        [Required, StringLength(100)] string Name,
-        [StringLength(20)] string? AvatarColor);
+        [Required(ErrorMessage = "Ad gerekli."), StringLength(100, ErrorMessage = "Ad en fazla {1} karakter olabilir.")] string Name,
+        [StringLength(20, ErrorMessage = "Renk en fazla {1} karakter olabilir.")] string? AvatarColor);
     public record ChildResponse(Guid Id, string Name, string? AvatarColor, DateTimeOffset CreatedAt);
     public record PairingCodeResponse(string Code, string QrPayload, DateTimeOffset ExpiresAt);
 
