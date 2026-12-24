@@ -24,7 +24,7 @@ Swagger: `http://localhost:5000/swagger` (`dotnet run`, Development profiliyle a
 cd backend
 dotnet test
 ```
-Testler SQL Server yerine geçici bir SQLite dosyası kullanır.
+Testler SQL Server yerine geçici bir SQLite dosyası kullanır. Satır kapsaması %90 altındaysa `dotnet test` hata verir.
 
 ## Uç noktalar
 - `GET  /api/health` — sağlık kontrolü
