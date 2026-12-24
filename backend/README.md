@@ -44,21 +44,24 @@ Program.cs'de JwtBearer). Tasarım: `docs/TASARIM.md`.
 > ⚠️ Güvenlik: `appsettings.json`'daki `Jwt:Key` yalnızca geliştirme içindir.
 > Üretimde user-secrets/ortam değişkeni kullan (`dotnet user-secrets set "Jwt:Key" "..."`).
 
-## İlk migration (kendi makinende)
-> Not: Bu ortamda .NET SDK olmadığı için migration burada üretilmedi; aşağıdaki komutları sen çalıştır.
+## Veritabanı ve migration'lar
+İlk migration `Mola.Api/Migrations/` altında. API açılışta veritabanını **kendisi güncellemez**; bu adım elle yapılır.
+
 ```bash
-cd backend/Mola.Api
-dotnet tool install --global dotnet-ef   # bir kez
-dotnet restore
-dotnet ef migrations add Init
-dotnet ef database update                # SQL Server bağlantısı appsettings'ten
+cd backend
+dotnet tool restore                                   # dotnet-ef (.config/dotnet-tools.json)
+dotnet ef database update --project Mola.Api          # yerel SQL Server (appsettings'teki bağlantı)
+dotnet ef migrations script --idempotent --project Mola.Api -o mola.sql   # üretim: betiği inceleyip çalıştır
 ```
+Model değişince `dotnet ef migrations add <Ad> --project Mola.Api` ile yeni migration ekle; unutulursa CI hata verir.
+Migration dosyaları üretilmiş koddur, kapsama ölçümüne dahil değildir.
 
 ## Yapılacaklar
 - [x] Veri modeli + DbContext
 - [x] Kimlik/oturum uç noktaları (register/login) — JWT access token
 - [x] Çocuk & cihaz eşleştirme (pairing) uç noktaları (QR + 6 haneli kod)
-- [ ] İlk migration'ı üret (yukarıdaki komut) ve derlemeyi doğrula
+- [x] İlk migration
+- [ ] Gerçek SQL Server veritabanını oluştur
 - [ ] Cihaz token'ı doğrulama (device endpoints için auth handler)
 - [ ] Refresh token (yenileme) + token iptali
 - [ ] Kural ve kullanım raporu uç noktaları (cihaz çeker / gönderir)

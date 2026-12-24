@@ -8,6 +8,8 @@
     <!-- A plain "dotnet test" measures the API and fails under 90 % of lines. -->
     <CollectCoverage>true</CollectCoverage>
     <Include>[Mola.Api]*</Include>
+    <!-- EF-generated code is left out, so the gate measures handwritten lines only. -->
+    <ExcludeByFile>**/Migrations/*.cs</ExcludeByFile>
     <Threshold>90</Threshold>
     <ThresholdType>line</ThresholdType>
     <ThresholdStat>total</ThresholdStat>
