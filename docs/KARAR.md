@@ -23,9 +23,9 @@ Karar tarihi: 2026-12-28. Bu belge, 2026-12-14 tarihli "çift cihaz + bulut" pla
 - Çocuk uygulamayı kaldırabilir ya da izinleri kapatabilir. Ne kadar önlenebildiği engelleme denemesinde görülecek.
 
 ## Sıradaki adımlar
-1. Ebeveyn görüşmeleri.
+1. Ebeveyn görüşmeleri. Sorular ve dokununca çalışan taslak: [`taslak/index.html`](taslak/index.html) (indirip tarayıcıda aç).
 2. Android'de engelleme denemesi: uygulama açılınca engel ekranı, günlük süre, yeniden başlatma sonrası.
-3. Ekran taslakları.
+3. Görüşmelere göre ekranları kesinleştirmek.
 
 ## Hâlâ açık
 - Teknoloji: yalnız Android olunca React Native şart değil; Kotlin de seçenek. Engelleme denemesinden önce seçilecek.

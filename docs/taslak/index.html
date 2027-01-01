@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Mola ekran taslağı</title>
+<meta name="claude:search" content="Mola adlı ekran süresi uygulamasının dokununca çalışan telefon taslağı. Çocuğun gördüğü mola ekranı, PIN, ebeveyn bölümü, süre ayarı ve kurulum izinleri denenir; altında ebeveyn görüşmesi soruları vardır. Koyu yeşil zemin, hamaklı akşam çizimi. Diğer adları: prototip, ebeveyn kontrolü, app blocker mockup.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff;color:#14322b;font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.1;margin:0;font-weight:700}
+p{margin:0;max-width:62ch}button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:14px;background:none}
+:focus-visible{outline:3px solid #ffc247;outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+#try{background:#0f4438;color:#f1f8ee}
+#try .in{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,5vw,72px);align-items:center}
+h1{font-size:clamp(34px,5vw,50px)}.lead{font-size:17px;margin-top:12px}
+#jump{display:grid;gap:8px;margin-top:22px}
+#jump button{text-align:left;padding:10px 16px;background:#1a5747;font-weight:600}
+#jump button[aria-pressed=true]{background:#ffc247;color:#14322b}
+#why{margin-top:18px;min-height:5em}
+.small{font-size:14px;opacity:.85;margin-top:10px}
+#phone{width:340px;max-width:100%;height:690px;margin:auto;border:9px solid #0a1f1a;border-radius:44px;overflow:hidden;background:#f6f3ea;color:#14322b;position:relative;display:flex;flex-direction:column}
+#bar{display:flex;justify-content:space-between;padding:9px 24px 5px;font-size:13px;font-weight:700}
+#scr{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding:12px 18px 18px;gap:12px}
+#phone.night{background:#173f58;color:#fff}
+#phone h2{font-size:27px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin-top:auto}
+.app{display:grid;justify-items:center;gap:5px;font-size:14px;font-weight:600}
+.ic{width:58px;height:58px;border-radius:17px;display:grid;place-items:center}.ic svg{width:32px}
+.ic.s{width:42px;height:42px;border-radius:13px;flex:none}.ic.s svg{width:23px}
+.btn{width:100%;padding:12px 16px;font-weight:700;background:#14322b;color:#fff}
+.btn.y{background:#ffc247;color:#14322b}.btn.q{background:#fff;color:#14322b;border:1.5px solid #c9cfc2}
+.night .btn.q{background:none;color:#fff;border-color:#6d90a5}
+.card{background:#fff;border-radius:20px;padding:14px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 0;min-height:56px;border-radius:10px}
+.row+.row{border-top:1px solid #e7e6dc}.row>span:nth-child(2){flex:1}.row b{display:block}.row small{font-size:13px;color:#4d6159}
+.track{display:block;height:8px;border-radius:9px;background:#e7e6dc;margin-top:5px;overflow:hidden}.track i{display:block;height:100%;background:#2f8a5f;border-radius:9px}.track i.full{background:#d9542b}
+.sw{width:50px;height:30px;border-radius:30px;background:#aab5ac;position:relative;flex:none}.sw::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px}[aria-checked=true] .sw{background:#2f8a5f}[aria-checked=true] .sw::after{left:23px}
+.dots{display:flex;gap:12px;justify-content:center;margin:8px 0}.dots i{width:15px;height:15px;border-radius:50%;border:2px solid #14322b}.dots i.on{background:#14322b}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button{height:58px;background:#fff;font-size:22px;font-weight:700}.pad button:empty{visibility:hidden}
+.step{display:flex;align-items:center;justify-content:center;gap:16px}.step button{width:56px;height:56px;border-radius:50%;background:#14322b;color:#fff;font-size:26px}.step .big{font-size:34px;min-width:120px;text-align:center}
+.end{margin-top:auto;display:grid;gap:10px}.mid{text-align:center}
+.scene{margin:-12px -18px 0;flex:none}.scene svg{display:block;width:100%}
+#ask{background:#fff}#ask h2,#know h2{font-size:clamp(26px,3.4vw,36px)}
+ol{margin:22px 0;padding:0;list-style:none;columns:2;column-gap:48px}li.q{break-inside:avoid;padding:0 0 20px}li.q b{display:block;font-size:17px}li.q span{color:#3c564d}
+#copy{background:#0f4438;color:#fff;padding:12px 22px;font-weight:700}
+#know{background:#ffdf94}#know ul{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}#know b{display:block;font-size:18px}
+@media(max-width:800px){#try .in,#know ul{grid-template-columns:minmax(0,1fr)}ol{columns:1}#try .in>div:first-child{display:contents}#try h1{order:0}#try .lead{order:1;margin:-12px 0 0}#phone{order:2}#jump{order:3;margin:0}#why{order:4;margin:0;min-height:0}#try .small{order:5;margin:0}}
+@media(max-width:800px){#try .in{display:flex;flex-direction:column;align-items:stretch}}
+</style></head><body>
+<section id="try" class="band"><div class="in">
+<div><h1>Mola: telefona ara verdiren uygulama</h1>
+<p class="lead">Bu bir taslak; telefona dokunarak dene. Ekrandaki süreler ve uygulamalar örnektir.</p>
+<div id="jump" role="group" aria-label="Ekran seç"></div><p id="why" aria-live="polite"></p>
+<p class="small">Uygulama henüz yazılmadı. PIN olarak herhangi altı rakam olur.</p></div>
+<div id="phone" role="region" aria-label="Telefon taslağı"><div id="bar"><span>19:42</span><span>%64</span></div><div id="scr"></div></div>
+</div></section>
+<section id="ask" class="band"><div class="in"><h2>Ebeveyne sorulacak sekiz soru</h2>
+<p style="margin-top:10px">Önce ilk beşini sor, taslağı sonra göster; yoksa cevaplar taslağa göre şekillenir. Uygulamayı savunma, dinle. Ad ve çocuk bilgisi yazma; yaş yeter.</p>
+<ol id="qs"></ol><button id="copy">Soruları not kâğıdı olarak kopyala</button></div></section>
+<section id="know" class="band"><div class="in"><h2>Ebeveyne baştan söylenecekler</h2><ul>
+<li><b>Uzaktan yönetim yok</b>Ayarlar yalnız çocuğun telefonunda, PIN ile açılır. Kullanım da orada görülür.</li>
+<li><b>Tam kilit değil</b>Çocuk uygulamayı kaldırabilir veya izinleri kapatabilir. Ne kadarını önleyebildiğimizi denemede göreceğiz.</li>
+<li><b>Yalnız Android</b>Çocuğun telefonu iPhone ise ilk sürüm çalışmaz.</li></ul></div></section>
+<script>{
+const $=s=>document.querySelector(s),scr=$('#scr'),phone=$('#phone');
+const G={video:'<path d="M9 6v20l17-10z"/>',oyun:'<path d="M9 9h14a8 8 0 0 1 7 9c0 6-5 8-8 3H10c-3 5-8 3-8-3a8 8 0 0 1 7-9z"/>',mesaj:'<path d="M4 6h24v16H14l-7 6v-6H4z"/>',kamera:'<path d="M3 9h7l2-4h8l2 4h7v17H3zM16 23a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" fill-rule="evenodd"/>',harita:'<path d="M16 2a10 10 0 0 0-10 10c0 8 10 18 10 18s10-10 10-18A10 10 0 0 0 16 2zm0 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" fill-rule="evenodd"/>',mola:'<path d="M7 5h6v22H7zM19 5h6v22h-6z"/>',ay:'<path d="M20 3a13 13 0 1 0 9 19A11 11 0 0 1 20 3z"/>',okul:'<path d="M16 4 2 11l14 7 14-7zM7 16v7c5 5 13 5 18 0v-7l-9 5z"/>'};
+const icon=(g,c,s='')=>`<span class="ic ${s}" style="background:${c}"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true">${G[g]}</svg></span>`;
+const scene=`<div class="scene"><svg viewBox="0 0 322 290" role="img" aria-label="Akşam vakti iki ağaç arasında boş bir hamak"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#173f58"/><stop offset="1" stop-color="#f2a45c"/></linearGradient></defs><path fill="url(#g)" d="M0 0h322v290H0z"/><circle cx="214" cy="178" r="34" fill="#ffdf94"/><path d="M0 214c60-46 110-32 160-14s100 10 162-26v116H0z" fill="#3b6c68"/><path d="M0 246c80-26 200-22 322-4v48H0z" fill="#1f5546"/><path d="M36 268c8-60 4-120-2-190h22c-2 70-2 130 8 190zM262 268c8-60 6-120 2-176h20c-2 60 0 120 8 176z" fill="#5a3a2c"/><path d="M52 78h4c-2 70-2 130 8 190h-9c-8-70-5-130-3-190zM280 92h4c-2 60 0 120 8 176h-9c-7-60-5-120-3-176z" fill="#85583d"/><path d="M-20 84c-6-40 30-66 56-54 18-24 64-16 66 14 24 12 16 50-14 50-20 18-50 14-60 2-22 12-44 4-48-12z" fill="#123f34"/><path d="M4 62c6-22 30-32 46-22 16-14 42-6 44 12-30-12-62-4-90 10z" fill="#2d7356"/><path d="M216 100c-10-34 22-58 46-48 18-20 60-10 62 16 20 14 10 44-16 42-24 18-76 20-92-10z" fill="#123f34"/><path d="M236 80c8-18 28-24 40-14 14-12 36-4 40 10-28-8-54-6-80 4z" fill="#2d7356"/><path d="M57 166c30 14 32 22 48 30M264 166c-30 14-32 22-48 30" stroke="#f6e7c8" stroke-width="2.5" fill="none"/><path d="M98 190c36 22 92 22 126 0-6 42-36 54-63 54s-57-12-63-54z" fill="#d9542b"/><path d="M98 190c36 22 92 22 126 0l-2 12c-36 20-86 20-122 0z" fill="#ffc247"/><ellipse cx="161" cy="264" rx="62" ry="6" fill="#123f34"/></svg></div>`;
+const S={at:'home',app:'video',pin:'',next:'parent',focus:false,bed:true,school:true,open:null,perm:[1,0,0],
+ apps:{video:{n:'Video',c:'#d9542b',used:60,lim:60},oyun:{n:'Oyun',c:'#6a4fb3',used:33,lim:45},mesaj:{n:'Mesaj',c:'#2f8a5f',used:18,lim:0}}};
+const dk=m=>m<60?`${m} dk`:`${Math.floor(m/60)} sa${m%60?` ${m%60} dk`:''}`;
+const J=[['home','Çocuğun ana ekranı','Video’nun süresi doldu, Oyun’un 12 dakikası var. İkisine de dokun; Mola yalnız süresi dolanı durdurur.'],
+['block','Mola ekranı','Kızmayan, bağırmayan bir ekran. Çocuğa ne zaman açılacağını söyler. Ek süreyi yalnız ebeveyn, PIN ile verebilir.'],
+['pin','Ebeveyn PIN’i','Ayarlar ve ek süre bu PIN’in arkasında. Altı rakam gir; ebeveyn bölümü açılır.'],
+['parent','Ebeveyn bölümü','Bugünkü kullanım ve kurallar tek sayfada. Bir uygulamaya dokununca süresi değişir; sonra ana ekrana dönüp etkisini gör.'],
+['setup','İlk kurulum','Android bu izinleri tek tek ister; en zor kısım burası. Ebeveynin nerede takıldığını izle.']];
+const V={
+home:()=>`<h2>Merhaba</h2><p>${S.focus?'Mola açık: 30 dakika boyunca Video ve Oyun kapalı.':'Bugün kalan: Oyun '+dk(Math.max(0,S.apps.oyun.lim-S.apps.oyun.used))+', Video '+dk(Math.max(0,S.apps.video.lim-S.apps.video.used))+'.'}</p><div class="apps">${Object.entries(S.apps).map(([k,a])=>`<button class="app" data-do="app:${k}">${icon(k,a.c)}${a.n}</button>`).join('')}<button class="app" data-do="app:kamera">${icon('kamera','#4a6a7c')}Kamera</button><button class="app" data-do="app:harita">${icon('harita','#b3791a')}Harita</button><button class="app" data-do="ask:parent">${icon('mola','#0f4438')}Mola</button></div>`,
+block:()=>{const a=S.apps[S.app];return scene+`<div class="mid"><h2>${S.focus?'Şimdi mola zamanı':a.n+' için bugünlük bu kadar'}</h2><p style="margin-top:8px">${S.focus?'30 dakika sonra yeniden açılır.':'Yarın sabah 07:00’de yeniden açılır.'}</p></div><div class="end"><button class="btn y" data-do="go:home">Ana ekrana dön</button><button class="btn q" data-do="ask:extra">Ebeveyn: 15 dakika ekle</button></div>`},
+run:()=>{const a=S.apps[S.open]||{n:{kamera:'Kamera',harita:'Harita'}[S.open],c:'#4a6a7c',lim:0,used:0};return `<div class="mid" style="margin:auto;display:grid;gap:14px;justify-items:center">${icon(S.open,a.c)}<h2>${a.n} açıldı</h2><p>${a.lim?'Kalan süre '+dk(a.lim-a.used)+'. Bitmeden 5 dakika önce haber verilir.':'Bu uygulamada süre sınırı yok.'}</p></div><div class="end"><button class="btn" data-do="go:home">Ana ekrana dön</button></div>`},
+pin:()=>`<div class="mid"><h2>Ebeveyn PIN’i</h2><div class="dots" role="img" aria-label="${S.pin.length} rakam girildi" style="margin-top:16px">${[0,1,2,3,4,5].map(i=>`<i class="${i<S.pin.length?'on':''}"></i>`).join('')}</div></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'Sil'].map(k=>`<button ${k===''?'tabindex="-1" aria-hidden="true"':`data-do="key:${k}"`}>${k}</button>`).join('')}</div><div class="end"><button class="btn q" data-do="go:forgot">PIN’imi unuttum</button></div>`,
+forgot:()=>`<h2>PIN’imi unuttum</h2><div class="card"><p><b>Bu ekran henüz kararlaştırılmadı.</b> Hesap olmadığı için e-postayla sıfırlama yok.</p></div><p>Düşünülen iki yol:</p><div class="card"><b>Kurulumda verilen kurtarma kodu</b><p>Ebeveyn kâğıda yazıp saklar.</p></div><div class="card"><b>24 saat bekleme</b><p>Sıfırlama istenir, bir gün sonra açılır. Çocuk isterse ebeveyn görür.</p></div><div class="end"><button class="btn" data-do="go:pin">Geri</button></div>`,
+parent:()=>{const t=Object.values(S.apps).reduce((n,a)=>n+a.used,0);return `<div><p>Bugün</p><h2 style="font-size:36px">${dk(t)}</h2></div><div class="card">${Object.entries(S.apps).map(([k,a])=>`<button class="row" data-do="edit:${k}">${icon(k,a.c,'s')}<span><b>${a.n}</b><small>${dk(a.used)}${a.lim?' / '+dk(a.lim):', sınırsız'}</small>${a.lim?`<span class="track"><i class="${a.used>=a.lim?'full':''}" style="width:${Math.min(100,a.used/a.lim*100)}%"></i></span>`:''}</span><span aria-hidden="true">›</span></button>`).join('')}</div><div class="card">${[['bed','ay','#173f58','Uyku','21:00 – 07:00'],['school','okul','#b3791a','Okul','Hafta içi 08:30 – 15:00']].map(([k,g,c,n,w])=>`<button class="row" role="switch" aria-checked="${S[k]}" data-do="flip:${k}">${icon(g,c,'s')}<span><b>${n}</b><small>${w}</small></span><span class="sw"></span></button>`).join('')}</div><div class="end"><button class="btn y" data-do="flip:focus">${S.focus?'Molayı bitir':'Şimdi 30 dakika mola ver'}</button><button class="btn q" data-do="go:home">Ana ekrana dön</button></div>`},
+edit:()=>{const a=S.apps[S.app];return `<div class="mid" style="display:grid;justify-items:center;gap:10px;margin-top:14px">${icon(S.app,a.c)}<h2>${a.n}</h2><p>Günde en çok</p></div><div class="step"><button data-do="lim:-15" aria-label="15 dakika azalt">−</button><span class="big">${a.lim?dk(a.lim):'Sınırsız'}</span><button data-do="lim:15" aria-label="15 dakika artır">+</button></div><p class="mid">Bugün ${dk(a.used)} kullanıldı.</p><div class="end"><button class="btn" data-do="go:parent">Tamam</button></div>`},
+setup:()=>{const P=[['Kullanımı görme','Hangi uygulamanın açık olduğunu anlamak için. Ekranın içini okumaz.'],['Üstte gösterme','Mola ekranını diğer uygulamaların üstünde göstermek için.'],['Pilde kısıtlamama','Telefon Mola’yı arkada kapatmasın diye.']],n=S.perm.filter(Boolean).length;return `<h2>Üç izin gerekiyor</h2><p>${n===3?'Hepsi tamam.':n+' / 3 tamam. Her biri Android ayarlarını açar.'}</p><div class="card">${P.map(([t,d],i)=>`<button class="row" role="switch" aria-checked="${!!S.perm[i]}" data-do="perm:${i}"><span style="display:none"></span><span><b>${t}</b><small>${d}</small></span><span class="sw"></span></button>`).join('')}</div><div class="end"><button class="btn ${n===3?'y':'q'}" data-do="${n===3?'ask:parent':'perm:next'}">${n===3?'PIN ekranına geç':'Sıradaki izni aç'}</button></div>`}
+};
+const draw=()=>{const top=S.at==='parent'||S.at==='setup'?scr.scrollTop:0;scr.innerHTML=V[S.at]();scr.scrollTop=top;phone.className=S.at==='block'?'night':'';
+ const on={run:'home',forgot:'pin',edit:'parent'}[S.at]||S.at;$('#jump').innerHTML=J.map(([k,n])=>`<button data-jump="${k}" aria-pressed="${k===on}">${n}</button>`).join('');$('#why').textContent=J.find(j=>j[0]===on)[2]};
+const go=at=>{S.at=at;scr.scrollTop=0;draw()};
+const act={go,ask:n=>{S.next=n;S.pin='';go('pin')},
+ app:k=>{const a=S.apps[k],stop=a&&((a.lim&&a.used>=a.lim)||(S.focus&&a.lim));if(stop){S.app=k;go('block')}else{S.open=k;go('run')}},
+ key:k=>{S.pin=k==='Sil'?S.pin.slice(0,-1):(S.pin+k).slice(0,6);if(S.pin.length<6)return draw();S.pin='';if(S.next==='extra'){S.next='parent';S.focus=false;const a=S.apps[S.app];if(a.lim)a.lim=Math.max(a.lim,a.used)+15;S.open=S.app;go('run')}else go('parent')},
+ edit:k=>{S.app=k;go('edit')},lim:d=>{const a=S.apps[S.app];a.lim=Math.min(240,Math.max(0,a.lim+ +d));draw()},flip:k=>{S[k]=!S[k];draw()},
+ perm:i=>{if(i==='next')i=S.perm.indexOf(0);S.perm[i]=S.perm[i]?0:1;draw()}};
+const keep=(box,e,attr)=>{const v=e.getAttribute(attr);requestAnimationFrame(()=>[...box.querySelectorAll(`[${attr}]`)].find(x=>x.getAttribute(attr)===v)?.focus({preventScroll:true}))};
+scr.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const [f,x]=b.dataset.do.split(':');act[f](x);keep(scr,b,'data-do')});
+$('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const k=b.dataset.jump;if(k==='pin')act.ask('parent');else{if(k==='block'){S.app='video';const a=S.apps.video;if(!a.lim||a.used<a.lim)a.lim=a.used}go(k)}keep($('#jump'),b,'data-jump')});
+const Q=[['Çocuğun dün telefonda ne yaptı?','Genel kanaat değil, dünü anlatsın. Yaşını ve telefonun markasını not et.'],['En son ne zaman telefonu bırakmasını istedin, ne oldu?','Asıl sorun burada çıkar: süre mi, tartışma mı, uyku mu?'],['Şimdiye kadar ne denedin?','Family Link veya başka bir uygulama kullandı mı, neden bıraktı?'],['En çok hangi uygulama ya da saat zorluyor?','İlk sürümün önceliğini belirler.'],['Böyle bir şeyi çocuğundan gizli mi, konuşarak mı kurarsın?','Mola ekranının dilini belirler.'],['Taslağı ver: Video’ya 15 dakika eklemeni istesem?','Yardım etme. Nerede durduğunu yaz.'],['Ayarları yalnız çocuğun telefonundan değiştirmek sana yeter mi?','Kapsam kararımızın en riskli yanı bu. “Hayır” cevaplarını say.'],['PIN’i unutsan ne yapmak isterdin?','Kurtarma kodu mu, bir gün beklemek mi? Kararı bununla vereceğiz.']];
+$('#qs').innerHTML=Q.map(([q,w])=>`<li class="q"><b>${q}</b><span>${w}</span></li>`).join('');
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('Mola ebeveyn görüşmesi\nÇocuğun yaşı:\nTelefon:\n\n'+Q.map(([q],i)=>`${i+1}. ${q}\n\n`).join('\n'));b.textContent='Kopyalandı'}catch{b.textContent='Kopyalanamadı, soruları seçip kopyala'}});
+draw();
+}</script></body></html>
