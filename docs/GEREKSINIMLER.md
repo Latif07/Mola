@@ -5,7 +5,7 @@
 
 ## 1. Hedef / kullanım senaryosu
 - [ ] Kim kullanacak? (kendi çocuğumuz / genel pazar / her ikisi)
-- [ ] Tek cihaz mı (çocuğun telefonunda ebeveyn PIN'i) yoksa çift cihaz mı (ebeveyn + çocuk)?
+- [x] Tek cihaz: çocuğun telefonunda ebeveyn PIN'i (`KARAR.md`, 2026-12-28)
 - [ ] Çocuğun yaşı / cihaz tipi (telefon / tablet)?
 
 ## 2. Çekirdek özellikler (MVP)
@@ -19,12 +19,14 @@
 ## 3. Kapsam dışı (ilk sürümde YOK)
 - [ ] Web/içerik filtresi
 - [ ] Konum / geofencing
-- [ ] Uzaktan yönetim / bulut
+- [x] Uzaktan yönetim / bulut
+- [x] Web paneli ve iOS
 - [ ] Bypass (kaldırma) koruması
 
 ## 4. Teknik kararlar
+- [x] Platform: yalnız Android
 - [ ] Teknoloji: Kotlin+Compose / Flutter / RN
-- [ ] Veri nerede durur: cihaz-içi (hesapsız) / bulut
+- [x] Veri nerede durur: telefonda, hesapsız
 - [ ] AccessibilityService kullanılacak mı? (Play onayı maliyeti)
 - [ ] Min SDK / hedef SDK
 

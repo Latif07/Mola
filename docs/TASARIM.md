@@ -1,5 +1,7 @@
 # Tasarım Önerisi v1 — Veri Modeli · Eşleştirme · Kimlik
 
+> ⚠️ **Ertelendi (2026-12-28).** İlk sürüm tek cihaz ve yalnız Android: [`KARAR.md`](KARAR.md). Bu belge ertelenen sunucu ve eşleştirme tasarımını anlatır.
+
 Tarih: 2026-12-15. Amaç: kod yazmadan önce üç temel konuda net karar.
 Aşağıdakiler **öneri**; onayladıkça EF Core entity'lerine ve migration'a geçeceğiz.
 

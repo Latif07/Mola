@@ -1,5 +1,7 @@
 # Mola — Web paneli (React)
 
+> ⚠️ **Ertelendi (2026-12-28).** İlk sürüm tek cihaz ve yalnız Android: [`KARAR.md`](../docs/KARAR.md). Bu belge ertelenen web panelini anlatır.
+
 Ebeveynin kuralları yönettiği, raporları gördüğü web paneli. Engelleme YAPMAZ (web bunu yapamaz).
 
 ## Bootstrap (bir kez)
