@@ -1,7 +1,8 @@
-# Mola — Mobil (React Native, ebeveyn + çocuk)
+# Mola — Android uygulaması
 
-Android + iOS. Tek kod tabanı; **ebeveyn modu** ve **çocuk modu**.
-Çocuk modundaki engelleme **native modül** ister (Android: Kotlin / iOS: Swift).
+Çocuğun telefonuna kurulur; ebeveyn ayarları aynı telefonda PIN ile açar ([`KARAR.md`](../docs/KARAR.md)).
+Engelleme **native** yazılır (Kotlin). Arayüzün teknolojisi (React Native ya da Kotlin) henüz seçilmedi;
+aşağıdaki kurulum React Native seçilirse geçerlidir.
 
 ## Bootstrap (bir kez)
 ```bash
@@ -13,14 +14,12 @@ npx expo install expo-dev-client
 ```
 
 ## Mimari notu
-- Ortak: UI, API istemcisi, durum yönetimi, ebeveyn akışları.
-- **Çocuk uygulaması native engelleme:**
-  - Android: `UsageStatsManager` + Foreground Service + System Overlay (config plugin + Kotlin modül)
-  - iOS: FamilyControls + ManagedSettings + DeviceActivity (Swift; Apple entitlement başvurusu gerekir)
+- Ayarlar ve kurallar telefonda saklanır; sunucu yok.
+- **Native engelleme:**
+  - `UsageStatsManager` + Foreground Service + System Overlay (config plugin + Kotlin modül)
 - Expo "bare/prebuild" akışı ile native taraf yönetilir.
 
 ## Sonraki adımlar
-- [ ] Ebeveyn/çocuk mod ayrımı + eşleştirme (pairing) akışı
-- [ ] API istemcisi + oturum
-- [ ] Android engelleme native modülü PoC (önce bu)
-- [ ] iOS Screen Time modülü (entitlement sonrası)
+- [ ] Engelleme denemesi (önce bu)
+- [ ] PIN'li ebeveyn bölümü ve PIN kurtarma yolu
+- [ ] Günlük süre, zaman planı, kullanım raporu

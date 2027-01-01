@@ -5,20 +5,20 @@
 **Ebeveynin çocuğun telefonunda ekran süresini sınırlayacağı uygulama.**
 
 - **Kimin için:** Anne babalar
-- **Durum:** Başlangıç aşamasında: yalnız sunucu tarafı başladı; telefon uygulaması ve web paneli henüz yazılmadı.
+- **Nasıl:** Çocuğun Android telefonuna kurulur; ebeveyn ayarları aynı telefonda PIN ile açar. Hesap ve sunucu gerekmez.
+- **Durum:** Başlangıç aşamasında: telefon uygulaması henüz yazılmadı. Önce ebeveynlerle görüşülecek.
 
 > Android için ebeveyn kontrolü / ekran süresi ve uygulama engelleme uygulaması.
+> **Kapsam (2026-12-28): tek cihaz, yalnız Android.** Ayrıntı: [`docs/KARAR.md`](docs/KARAR.md)
+>
 > iOS'taki **Pausii** ([App Store](https://apps.apple.com/us/app/pausii-parental-controls/id6817598821)) benzeri bir uygulamanın Android karşılığı.
 
-**Durum:** 🏗️ Stack kilitlendi, iskelet kuruluyor. Çift cihaz + bulut; Android + iOS + Web.
 **Repo adı** `mola` ("ara/mola" anlamında) geçici; istenirse tek komutla değiştirilebilir.
 
 ## Stack
-- **Backend:** ASP.NET Core Web API + SQL Server + EF Core → `backend/`
-- **Web paneli (ebeveyn):** React (Vite + TS) → `web/`
-- **Mobil (ebeveyn + çocuk):** React Native (Expo + TS) → `mobile/`
-- **Model:** çift cihaz + bulut. Engelleme yalnızca çocuk mobil uygulamasında ve native.
-  Web engelleme yapamaz (sadece yönetim). Mimari: `docs/MIMARI.md`
+- **İlk sürüm:** tek Android uygulaması, veriler telefonda → `mobile/`. Engelleme native (Kotlin) yazılır;
+  arayüzün React Native mi Kotlin mi olacağı açık.
+- **Ertelendi:** sunucu (`backend/`, ASP.NET Core + SQL Server; kodu ve testleri duruyor), web paneli (`web/`), iOS.
 
 ---
 
@@ -44,7 +44,7 @@ Bu depo şimdilik bir **iskelet**: araştırma + gereksinimler burada duruyor, d
 | Kullanım raporu | Hangi uygulama ne kadar kullanıldı | Kolay (UsageStats'tan) |
 
 **Sonraki aşama (opsiyonel):** web/içerik filtresi, konum & geofencing, uninstall/bypass koruması,
-çoklu cihaz / uzaktan yönetim.
+çoklu cihaz / uzaktan yönetim (ertelenen sunucu ve web paneli bunun içindi).
 
 ---
 
@@ -68,9 +68,9 @@ Detaylı mimari ve alternatifler (AccessibilityService, DevicePolicyManager) iç
 ## Monorepo düzeni
 ```
 mola/
-├─ backend/   ASP.NET Core Web API (Mola.Api)
-├─ web/       React (ebeveyn paneli)
-├─ mobile/    React Native (ebeveyn + çocuk)
+├─ mobile/    Android uygulaması (ilk sürüm)
+├─ backend/   ASP.NET Core Web API (ertelendi)
+├─ web/       React ebeveyn paneli (ertelendi)
 └─ docs/      araştırma, gereksinim, mimari
 ```
 
@@ -78,20 +78,23 @@ mola/
 
 ## Yol haritası
 
-- [x] Teknoloji yığınına karar ver (RN + React web + ASP.NET Core)
 - [x] Proje iskeletini oluştur
-- [ ] Gereksinim analizini kesinleştir (`docs/GEREKSINIMLER.md`) — veri modeli, pairing, push
-- [ ] Backend veri modeli + ilk migration
-- [ ] Kimlik/oturum + cihaz eşleştirme (pairing)
-- [ ] Engelleme native modülü PoC (önce Android)
-- [ ] Google Play politika + iOS Family Controls entitlement süreci
+- [x] Kapsam kararı: tek cihaz, yalnız Android (`docs/KARAR.md`)
+- [ ] Ebeveyn görüşmeleri
+- [ ] Android engelleme denemesi
+- [ ] Ekran taslakları ve açık soruların cevabı (`docs/GEREKSINIMLER.md`)
+- [ ] İlk sürüm: engelleme, günlük süre, zaman planı, PIN, kullanım raporu
+- [ ] Google Play politikası (izin beyanları, gizlilik metni)
+
+Ertelendi: sunucu, hesap ve cihaz eşleştirme, web paneli, iOS.
 
 ---
 
 ## Dosyalar
 
-- [`docs/MIMARI.md`](docs/MIMARI.md) — mimari, parçalar, veri modeli ve API taslağı
-- [`docs/TASARIM.md`](docs/TASARIM.md) — veri modeli, eşleştirme (pairing) ve kimlik tasarım önerisi
+- [`docs/KARAR.md`](docs/KARAR.md) — geçerli kapsam kararı; diğer belgelerle çelişirse bu geçerli
+- [`docs/MIMARI.md`](docs/MIMARI.md) — ertelenen çift cihaz + bulut mimarisi
+- [`docs/TASARIM.md`](docs/TASARIM.md) — ertelenen veri modeli, eşleştirme (pairing) ve kimlik tasarımı
 - [`docs/ARASTIRMA.md`](docs/ARASTIRMA.md) — teknik araştırma, API'ler, Play Store politikası, riskler
 - [`docs/RAKIP-ANALIZI.md`](docs/RAKIP-ANALIZI.md) — rakip tablosu + özellik backlog'u (P0/P1/P2)
 - [`docs/GEREKSINIMLER.md`](docs/GEREKSINIMLER.md) — gereksinim analizi şablonu (doldurulacak)

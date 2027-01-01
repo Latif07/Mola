@@ -1,5 +1,7 @@
 # Mola — Backend (ASP.NET Core Web API)
 
+> ⚠️ **Ertelendi (2026-12-28).** İlk sürüm tek cihaz ve yalnız Android: [`KARAR.md`](../docs/KARAR.md). Bu belge ertelenen sunucuyu anlatır; kod ve testler çalışır durumda tutuluyor.
+
 Bulut API: kurallar, cihazlar, raporlar, kimlik. SQL Server + EF Core.
 
 ## Çalıştırma

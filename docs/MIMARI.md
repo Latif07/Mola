@@ -1,5 +1,7 @@
 # Mimari (v1 — stack kilitlendi)
 
+> ⚠️ **Ertelendi (2026-12-28).** İlk sürüm tek cihaz ve yalnız Android: [`KARAR.md`](KARAR.md). Bu belge ertelenen çift cihaz + bulut planını anlatır.
+
 Karar tarihi: 2026-12-14.
 
 ## Stack
